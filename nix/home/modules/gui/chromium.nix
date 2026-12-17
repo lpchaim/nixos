@@ -20,7 +20,7 @@ in {
         ++ (lib.optionals (config.my.profiles.hardware.gpu.nvidia) [
           "--disable-gpu-compositing" # @TODO Remove after NVIDIA figures this out
         ]);
-      package = pkgs.brave;
+      package = pkgs.channels.unstable-small.brave;
     };
 
     home.activation.patchBraveWebapps = let

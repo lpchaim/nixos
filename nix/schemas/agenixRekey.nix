@@ -7,13 +7,14 @@ in {
   '';
   inventory = output: let
     recurse = attrs: {
-      children = builtins.mapAttrs (attrName: attr:
-        if lib.isDerivation attr
-        then {
-          what = "agenix-rekey executable";
-        }
-        else recurse attr)
-      attrs;
+      children =
+        builtins.mapAttrs (attrName: attr:
+          if lib.isDerivation attr
+          then {
+            what = "agenix-rekey executable";
+          }
+          else recurse attr)
+        attrs;
     };
   in
     recurse output;

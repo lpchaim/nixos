@@ -7,21 +7,22 @@ in {
   '';
   inventory = output: let
     recurse = attrs: {
-      children = builtins.mapAttrs (attrName: attr:
-        if builtins.isAttrs attr
-        then {
-          what = "library namespace";
-        }
-        else if builtins.isFunction attr
-        then {
-          what = "library function";
-          evalChecks.camelCase = (lib.strings.toCamelCase attrName) == attrName;
-        }
-        else {
-          what = "configuration constant";
-          evalChecks.camelCase = (lib.strings.toCamelCase attrName) == attrName;
-        })
-      attrs;
+      children =
+        builtins.mapAttrs (attrName: attr:
+          if builtins.isAttrs attr
+          then {
+            what = "library namespace";
+          }
+          else if builtins.isFunction attr
+          then {
+            what = "library function";
+            evalChecks.camelCase = (lib.strings.toCamelCase attrName) == attrName;
+          }
+          else {
+            what = "configuration constant";
+            evalChecks.camelCase = (lib.strings.toCamelCase attrName) == attrName;
+          })
+        attrs;
     };
   in
     recurse output;

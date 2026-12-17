@@ -5,9 +5,10 @@
 
   inputs = {
     # Nixpkgs
-    nixpkgs.follows = "unstable";
-    stable.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
-    unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    nixpkgs.follows = "nixpkgs-unstable";
+    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    nixpkgs-unstable-small.url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst";
 
     # Hyprland
     dms = {

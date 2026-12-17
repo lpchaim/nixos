@@ -12,7 +12,7 @@ in {
     programs.firefox = {
       enable = true;
       configPath = "${config.xdg.configHome}/mozilla/firefox";
-      package = pkgs.firefox-bin.override {
+      package = pkgs.channels.unstable-small.firefox-bin.override {
         cfg = {
           enableGnomeExtensions = config.my.de.gnome.enable or false;
           enablePlasmaBrowserIntegration = config.my.de.plasma.enable or false;

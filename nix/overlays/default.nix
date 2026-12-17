@@ -7,8 +7,8 @@
 } @ args: {
   flake.overlays = {
     default = self.overlays.packages;
+    channels = import ./channels.nix args;
     lix = import ./lix.nix args;
-    nixpkgsVersions = import ./nixpkgsVersions.nix args;
     nuInterpreterStdin = import ./nuInterpreterStdin.nix args;
     packages = import ./packages.nix args;
     python = import ./python.nix args;

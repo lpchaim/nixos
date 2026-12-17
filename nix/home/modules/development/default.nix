@@ -16,7 +16,7 @@ in {
     programs = {
       devenv = {
         enable = true;
-        package = pkgs.stable.devenv;
+        package = pkgs.channels.stable.devenv;
       };
       direnv = {
         enable = true;

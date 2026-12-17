@@ -5,27 +5,18 @@
 }: let
   inherit (self.lib.flake) parseHomeName;
   inherit (inputs.nixpkgs) lib;
-  specialArgs = {
-    inherit inputs self;
-    osConfig = {};
-  };
   homeRoot = ./.;
   mkHome = home: {
+    home-manager ? inputs.home-manager,
     system ? "x86_64-linux",
     pkgs ? self.legacyPackages.${system}.pkgs,
     user ? (parseHomeName home).user,
     osConfig ? {},
     extraModules ? [],
-  }: let
-    extraSpecialArgs =
-      specialArgs
-      // {
-        inherit osConfig;
-        inherit (pkgs.stdenv.hostPlatform) system;
-      };
-  in
-    inputs.home-manager.lib.homeManagerConfiguration {
-      inherit pkgs extraSpecialArgs;
+  }:
+    home-manager.lib.homeManagerConfiguration {
+      inherit pkgs;
+      extraSpecialArgs = {inherit inputs osConfig self;};
       modules =
         [
           (homeRoot + /modules)

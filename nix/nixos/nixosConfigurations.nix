@@ -4,20 +4,17 @@
   ...
 }: let
   inherit (inputs.nixpkgs) lib;
-  specialArgs = {
-    inherit inputs self;
-    osConfig = {};
-  };
+  specialArgs = {inherit inputs self;};
   homeRoot = ../home;
   osRoot = ./.;
   mkNixos = host: {
+    nixpkgs ? inputs.nixpkgs,
     system ? "x86_64-linux",
     users ? ["lpchaim"],
     extraModules ? [],
   }:
-    lib.nixosSystem {
-      inherit system;
-      specialArgs = specialArgs // {inherit system;};
+    nixpkgs.lib.nixosSystem {
+      inherit specialArgs system;
       modules =
         [
           (osRoot + /modules)
@@ -37,6 +34,9 @@ in {
   flake.nixosConfigurations = {
     desktop = mkNixos "desktop" {};
     laptop = mkNixos "laptop" {};
-    raspberrypi = mkNixos "raspberrypi" {system = "aarch64-linux";};
+    raspberrypi = mkNixos "raspberrypi" {
+      nixpkgs = inputs.nixpkgs-unstable-small;
+      system = "aarch64-linux";
+    };
   };
 }

@@ -92,4 +92,6 @@
       switch-windows-backward = ["<Shift><Alt>Tab"];
     };
   };
+
+  programs.bash.enable = lib.mkForce false;
 }
