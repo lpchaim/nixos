@@ -5,7 +5,6 @@ args: {
   domain.main = "lpcha.im";
   timezone = "America/Sao_Paulo";
   flake.path = "~/.config/nixos";
-  networks = import ./networks;
   repo = rec {
     main = github;
     github = "https://github.com/lpchaim/nixos";
@@ -14,8 +13,11 @@ args: {
   shell = "fish";
   wallpaper = ../assets/wallpaper.jpg;
   profilePicture = ../assets/profile-picture.png;
-  ssh = import ./ssh.nix args;
+
   hosts = import ./hosts.nix;
-  nix = import ./nix.nix args;
   kb = import ./kb.nix;
+  locale = import ./locale.nix;
+  networks = import ./networks;
+  nix = import ./nix.nix args;
+  ssh = import ./ssh.nix args;
 }

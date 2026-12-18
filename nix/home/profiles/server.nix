@@ -2,6 +2,7 @@
   config,
   lib,
   osConfig ? {},
+  pkgs,
   ...
 }: let
   cfg = config.my.profiles.server;
@@ -18,6 +19,7 @@ in {
     };
 
     programs = {
+      atuin.package = pkgs.channels.default.atuin;
       fish.generateCompletions = false;
       man.enable = false;
     };

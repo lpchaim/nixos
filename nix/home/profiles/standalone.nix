@@ -2,16 +2,30 @@
   config,
   lib,
   osConfig ? {},
+  pkgs,
+  self,
   ...
 }: let
   cfg = config.my.profiles.standalone;
+  inherit (self.vars) locale;
 in {
   options.my.profiles.standalone =
     lib.mkEnableOption "standalone/non-NixOS profile"
     // {default = osConfig == {};};
 
   config = lib.mkIf cfg {
-    home.sessionVariables.BACKUP_EXTENSION = "backup";
+    home.sessionVariables =
+      locale.lcEnv
+      // {
+        BACKUP_EXTENSION = "backup";
+        LANG = locale.default;
+        LOCALE_ARCHIVE = "${config.i18n.glibcLocales}/lib/locale/locale-archive";
+      };
+
+    i18n.glibcLocales = osConfig.i18n.glibcLocales or pkgs.glibcLocales.override {
+      allLocales = false;
+      inherit (locale) locales;
+    };
 
     targets.genericLinux.enable = true;
 
