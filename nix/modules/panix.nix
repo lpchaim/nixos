@@ -51,15 +51,11 @@
         };
       };
     };
-    schema = pkgs.runCommandLocal "panix-yaml-schema" {buildInputs = [pkgs.panix];} ''
-      panix schema --output $out --themes-output=/dev/null
-    '';
   in {
     files.file."panix.yml".source =
       pkgs.writeText "panix-json" (builtins.toJSON configFile)
       |> (jsonFile:
         pkgs.runCommandLocal "panix-yml" {buildInputs = [pkgs.remarshal];} ''
-          echo '# yaml-language-server: $schema=${schema}' > $out
           cat ${jsonFile} | remarshal --if json --of yaml >> $out
         '');
   };
